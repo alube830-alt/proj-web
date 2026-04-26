@@ -1,0 +1,32 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    text-align: center;
+}
+
+header {
+    background: #002b5c;
+    color: white;
+    padding: 40px;
+}
+
+.services {
+    padding: 40px;
+}
+
+.service {
+    background: #f5f5f5;
+    margin: 20px auto;
+    padding: 20px;
+    width: 250px;
+    border-radius: 10px;
+}
+
+button {
+    padding: 10px;
+    background: #2ecc71;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}

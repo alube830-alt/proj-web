@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiptoo Brian | Web Developer</title>
+
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+    <h1>KIPTOO BRIAN</h1>
+    <p>Professional Web Developer</p>
+</header>
+
+<section class="services">
+    <h2>My Services</h2>
+
+    <div class="service">
+        <h3>Website Development</h3>
+        <p>KES 1000</p>
+        <button onclick="payNow(1000)">Pay with M-Pesa</button>
+    </div>
+
+    <div class="service">
+        <h3>Content Creation</h3>
+        <p>KES 500</p>
+        <button onclick="payNow(500)">Pay with M-Pesa</button>
+    </div>
+
+</section>
+
+<script>
+function payNow(amount) {
+    const phone = prompt("Enter phone (2547XXXXXXXX):");
+
+    if (!phone) {
+        alert("Phone number required");
+        return;
+    }
+
+    fetch("/api/pay", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            phone: phone,
+            amount: amount
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+    })
+    .catch(() => {
+        alert("Payment failed");
+    });
+}
+</script>
+
+</body>
+</html>
